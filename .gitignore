@@ -1,0 +1,22 @@
+# Environment
+.env
+
+# Database
+data/trader.db
+data/trader.db-wal
+data/trader.db-shm
+
+# Backend
+backend/polymarket-trader
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+package api
+
+import (
+	"net/http"
+
+	"polymarket-trader/config"
+	"polymarket-trader/db"
+	"polymarket-trader/models"
+	"polymarket-trader/polymarket"
+
+	"github.com/gin-gonic/gin"
+)
+
+func GetTomorrowMarkets(c *gin.Context) {
+	markets, err := polymarket.GlobalClient.FetchTomorrowBasketball(config.Global.AllowedSports)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	for _, m := range markets {
+		db.DB.Where("id = ?", m.ID).Assign(m).FirstOrCreate(&models.Market{})
+	}
+
+	c.JSON(http.StatusOK, markets)
+}
+
+func GetOrderBook(c *gin.Context) {
+	id := c.Param("id")
+
+	var market models.Market
+	if err := db.DB.First(&market, "id = ?", id).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "market not found"})
+		return
+	}
+
+	tokenID := market.TokenIDYes
+	if tokenID == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "no token ID for market"})
+		return
+	}
+
+	book, err := polymarket.GlobalClient.FetchOrderBook(tokenID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, book)
+}
