@@ -64,10 +64,20 @@ export const useTradingStore = create<TradingState>((set, get) => ({
   fetchBalance: async () => {
     set((s) => ({ loading: { ...s.loading, wallet: true } }));
     try {
-      const { data } = await api.get('/wallet/balance');
-      const balance = parseFloat(data.balance || '0');
-      set({ balance });
-    } catch { /* handled by interceptor */ }
+      const res = await api.get('/wallet/balance', {
+        validateStatus: (s) => s === 200 || s === 401,
+      });
+      if (res.status === 401) {
+        set({ balance: null });
+        return;
+      }
+      const d = res.data as Record<string, unknown>;
+      const raw = d?.balance ?? d?.available ?? d?.collateral_balance ?? '0';
+      const n = typeof raw === 'number' ? raw : parseFloat(String(raw ?? '0'));
+      set({ balance: Number.isFinite(n) ? n : null });
+    } catch {
+      set({ balance: null });
+    }
     set((s) => ({ loading: { ...s.loading, wallet: false } }));
   },
 
@@ -99,15 +109,18 @@ export const useTradingStore = create<TradingState>((set, get) => ({
   fetchMarkets: async () => {
     set((s) => ({ loading: { ...s.loading, markets: true } }));
     try {
-      const { data } = await api.get<Market[]>('/markets/tomorrow');
+      const { data } = await api.get<Market[] | null>('/markets/tomorrow');
+      const list = Array.isArray(data) ? data : [];
       const cfg = get().config;
       const balance = get().balance || 0;
       const pool = balance * (cfg?.daily_fund_ratio || 0.2);
 
       const zoneCounts: Record<string, number> = { A: 0, B: 0, C: 0 };
-      data.forEach((m: Market) => { if (m.zone) zoneCounts[m.zone]++; });
+      list.forEach((m: Market) => {
+        if (m.zone) zoneCounts[m.zone]++;
+      });
 
-      const marketsWithAlloc: MarketWithAllocation[] = data.map((m: Market) => {
+      const marketsWithAlloc: MarketWithAllocation[] = list.map((m: Market) => {
         const ratioMap: Record<string, number> = {
           A: cfg?.zone_a_ratio || 0.2,
           B: cfg?.zone_b_ratio || 0.175,

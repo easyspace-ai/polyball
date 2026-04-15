@@ -40,8 +40,8 @@ export default function MarketRow({ market, config, balance, positionIds, onUpda
         </div>
       </td>
       <td className="py-3 px-3 text-center">
-        <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${zoneBadge[market.zone] || 'bg-gray-100'}`}>
-          {market.zone}
+        <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${zoneBadge[market.zone] || 'bg-gray-100 text-gray-600'}`}>
+          {market.zone || '—'}
         </span>
       </td>
       <td className="py-3 px-3 text-right text-sm font-mono">{market.open_price.toFixed(1)}¢</td>

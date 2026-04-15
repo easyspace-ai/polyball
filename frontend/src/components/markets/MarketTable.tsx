@@ -75,7 +75,7 @@ export default function MarketTable() {
     <div className="bg-white rounded-xl shadow-sm border border-gray-200">
       <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">明日赛事</h2>
+          <h2 className="text-lg font-semibold text-gray-900">未开赛赛事</h2>
           <p className="text-xs text-gray-400 mt-0.5">
             {markets.length} 场赛事 · 已选 {selected.length} 场 · 拟投入 ${totalAmount.toFixed(2)}
             {totalAmount > balance && <span className="text-red-500 ml-2">超出余额!</span>}
@@ -102,7 +102,7 @@ export default function MarketTable() {
       {markets.length === 0 ? (
         <div className="p-10 text-center text-gray-400">
           <p className="text-lg mb-1">暂无赛事</p>
-          <p className="text-sm">点击"刷新赛事"获取明日篮球赛事</p>
+          <p className="text-sm">点击「刷新赛事」拉取未来未开赛篮球相关市场（约 60 天内），按开赛时间排序</p>
         </div>
       ) : (
         <div className="overflow-x-auto">

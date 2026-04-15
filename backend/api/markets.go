@@ -12,10 +12,13 @@ import (
 )
 
 func GetTomorrowMarkets(c *gin.Context) {
-	markets, err := polymarket.GlobalClient.FetchTomorrowBasketball(config.Global.AllowedSports)
+	markets, err := polymarket.GlobalClient.FetchUpcomingBasketball(config.Global.AllowedSports, config.Global.GammaTagID)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
+	}
+	if markets == nil {
+		markets = []models.Market{}
 	}
 
 	for _, m := range markets {

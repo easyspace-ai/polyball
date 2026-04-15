@@ -11,7 +11,10 @@ func SetupRouter() *gin.Engine {
 	r := gin.Default()
 
 	r.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{"http://localhost:5173", "http://127.0.0.1:5173"},
+		AllowOrigins: []string{
+			"http://localhost:5173", "http://127.0.0.1:5173",
+			"http://localhost:5174", "http://127.0.0.1:5174",
+		},
 		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
 		AllowCredentials: true,
@@ -24,6 +27,8 @@ func SetupRouter() *gin.Engine {
 			wallet.POST("/credentials", SetCredentials)
 			wallet.GET("/balance", GetBalance)
 			wallet.GET("/status", GetWalletStatus)
+			wallet.POST("/clob/derive-api-key", ClobDeriveAPIKey)
+			wallet.POST("/clob/create-api-key", ClobCreateAPIKey)
 		}
 
 		config := api.Group("/config")

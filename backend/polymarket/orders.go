@@ -3,6 +3,8 @@ package polymarket
 import (
 	"encoding/json"
 	"fmt"
+	"net/url"
+	"strings"
 )
 
 type SignedOrder struct {
@@ -13,14 +15,14 @@ type SignedOrder struct {
 }
 
 type PostOrderResponse struct {
-	Success       bool     `json:"success"`
-	ErrorMsg      string   `json:"errorMsg"`
-	OrderID       string   `json:"orderID"`
-	TakingAmount  string   `json:"takingAmount"`
-	MakingAmount  string   `json:"makingAmount"`
-	Status        string   `json:"status"`
-	TransHashes   []string `json:"transactionsHashes"`
-	TradeIDs      []string `json:"tradeIDs"`
+	Success      bool     `json:"success"`
+	ErrorMsg     string   `json:"errorMsg"`
+	OrderID      string   `json:"orderID"`
+	TakingAmount string   `json:"takingAmount"`
+	MakingAmount string   `json:"makingAmount"`
+	Status       string   `json:"status"`
+	TransHashes  []string `json:"transactionsHashes"`
+	TradeIDs     []string `json:"tradeIDs"`
 }
 
 type HeartbeatResponse struct {
@@ -73,7 +75,12 @@ func (c *Client) PostHeartbeat(heartbeatID string) (*HeartbeatResponse, error) {
 }
 
 func (c *Client) GetBalanceAllowance(assetType string, tokenID string) (map[string]interface{}, error) {
-	path := fmt.Sprintf("/balance-allowance?asset_type=%s&token_id=%s", assetType, tokenID)
+	q := url.Values{}
+	q.Set("asset_type", assetType)
+	if strings.TrimSpace(tokenID) != "" {
+		q.Set("token_id", strings.TrimSpace(tokenID))
+	}
+	path := "/balance-allowance?" + q.Encode()
 	data, err := c.DoAuthenticated("GET", path, nil)
 	if err != nil {
 		return nil, err
