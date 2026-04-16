@@ -28,6 +28,24 @@ func GetTomorrowMarkets(c *gin.Context) {
 	c.JSON(http.StatusOK, markets)
 }
 
+// GetAllMarkets 获取所有篮球赛事（测试用，不过滤价格和开赛状态）
+func GetAllMarkets(c *gin.Context) {
+	markets, err := polymarket.GlobalClient.FetchAllBasketball(config.Global.AllowedSports, config.Global.GammaTagID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	if markets == nil {
+		markets = []models.Market{}
+	}
+
+	for _, m := range markets {
+		db.DB.Where("id = ?", m.ID).Assign(m).FirstOrCreate(&models.Market{})
+	}
+
+	c.JSON(http.StatusOK, markets)
+}
+
 func GetOrderBook(c *gin.Context) {
 	id := c.Param("id")
 

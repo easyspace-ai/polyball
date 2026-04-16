@@ -1,0 +1,67 @@
+{
+  "title": "Trade",
+  "types": {
+    "allInOne": "All-in-One",
+    "simple": "Simple",
+    "modern": "Normal",
+    "scaleInRisk": "Scale in by risk",
+    "scaleInSize": "Scale in by size",
+    "twap": "TWAP",
+    "chase": "Chase"
+  },
+  "orderTypes": {
+    "limit": "Limit",
+    "market": "Market",
+    "stopLoss": "Stop Loss",
+    "takeProfit": "Take Profit",
+    "trailingStopLoss": "Trailing Stop"
+  },
+  "sides": {
+    "buy": "Buy",
+    "sell": "Sell",
+    "long": "Long",
+    "short": "Short",
+    "yes": "YES (UP)",
+    "no": "NO (DOWN)"
+  },
+  "labels": {
+    "direction": "Direction",
+    "side": "Side",
+    "size": "Size",
+    "order": "Order",
+    "options": "Options",
+    "stopLoss": "Stop Loss",
+    "takeProfit": "Take Profit",
+    "entry": "Entry",
+    "exit": "Exit",
+    "price": "Price",
+    "quantity": "Quantity",
+    "totalQuantity": "Total Quantity",
+    "avgPrice": "Avg. price",
+    "estimatedLoss": "Est. loss",
+    "estimatedProfit": "Est. profit",
+    "reduceOnly": "REDUCE ONLY",
+    "trailingStop": "TRAILING STOP",
+    "infiniteChase": "INFINITE CHASE",
+    "stalkMode": "STALK MODE"
+  },
+  "placeholders": {
+    "price": "Enter price",
+    "quantity": "Enter quantity",
+    "stopLoss": "Stop loss price",
+    "takeProfit": "Take profit price"
+  },
+  "messages": {
+    "orderPlaced": "Orders placed successfully",
+    "orderFailed": "Failed to place orders",
+    "needPosition": "You need to have an open position to use this order type",
+    "invalidInput": "Invalid input",
+    "insufficientBalance": "Insufficient balance",
+    "priceTooHigh": "Price too high",
+    "priceTooLow": "Price too low",
+    "quantityTooLarge": "Quantity too large",
+    "quantityTooSmall": "Quantity too small"
+  },
+  "pro": "PRO"
+}
+

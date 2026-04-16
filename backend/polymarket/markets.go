@@ -533,3 +533,97 @@ func parseOutcomePrices(raw string) []float64 {
 	}
 	return nil
 }
+
+// FetchAllBasketball 拉取所有篮球赛事（测试用，不过滤时间、价格、开赛状态）
+func (c *Client) FetchAllBasketball(allowedSports []string, gammaTagID string) ([]models.Market, error) {
+	seen := make(map[string]struct{})
+	out := make([]models.Market, 0, 256)
+
+	for page := 0; page < upcomingMaxPages; page++ {
+		params := url.Values{}
+		params.Set("active", "true")
+		params.Set("closed", "false")
+		params.Set("limit", strconv.Itoa(upcomingPageSize))
+		params.Set("offset", strconv.Itoa(page*upcomingPageSize))
+		if gammaTagID != "" {
+			params.Set("tag_id", gammaTagID)
+		}
+
+		fullURL := fmt.Sprintf("%s/events?%s", c.gammaURL, params.Encode())
+		data, err := c.DoPublic("GET", fullURL)
+		if err != nil {
+			return nil, fmt.Errorf("fetch events (offset=%d): %w", page*upcomingPageSize, err)
+		}
+
+		events, err := decodeGammaEvents(data)
+		if err != nil {
+			return nil, err
+		}
+		if len(events) == 0 {
+			break
+		}
+
+		for _, event := range events {
+			if !isBasketball(event, allowedSports) {
+				continue
+			}
+			for _, gm := range event.Markets {
+				if bool(gm.Closed) {
+					continue
+				}
+				if _, dup := seen[gm.ID]; dup {
+					continue
+				}
+
+				tokenIDs := parseTokenIDs(gm.OutcomeYes)
+				prices := parseOutcomePrices(gm.OutcomePrices)
+				var yesPrice float64
+				if len(prices) > 0 {
+					yesPrice = prices[0]
+				}
+				yesPriceCents := yesPrice * 100
+				// 不过滤价格区间，保留所有价格
+				zone := classifyZone(yesPriceCents)
+
+				var tokenYes, tokenNo string
+				if len(tokenIDs) > 0 {
+					tokenYes = tokenIDs[0]
+				}
+				if len(tokenIDs) > 1 {
+					tokenNo = tokenIDs[1]
+				}
+
+				tickSize := gm.MinimumTickSize
+				if tickSize == "" {
+					tickSize = "0.01"
+				}
+
+				seen[gm.ID] = struct{}{}
+				out = append(out, models.Market{
+					ID:           gm.ID,
+					Name:         gm.Question,
+					// 不过滤时间，保留所有赛事
+					StartTime:    time.Now(), // 用于占位，不过滤则不关心具体时间
+					OpenPrice:    yesPriceCents,
+					CurrentPrice: yesPriceCents,
+					Spread:       float64(gm.Spread) * 100,
+					DepthYes:     float64(gm.Liquidity),
+					DepthNo:      float64(gm.Liquidity),
+					Zone:         zone,
+					TokenIDYes:   tokenYes,
+					TokenIDNo:    tokenNo,
+					TickSize:     tickSize,
+					NegRisk:      bool(gm.NegRisk || gm.NegRiskCamel),
+					Slug:         gm.Slug,
+					FetchedAt:    time.Now(),
+				})
+			}
+		}
+
+		if len(events) < upcomingPageSize {
+			break
+		}
+	}
+
+	return out, nil
+}

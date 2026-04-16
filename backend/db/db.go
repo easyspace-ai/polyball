@@ -33,6 +33,7 @@ func Init(dbPath string) {
 
 	if err := DB.AutoMigrate(
 		&models.UserConfig{},
+		&models.Account{},
 		&models.Market{},
 		&models.Position{},
 		&models.TradeLog{},

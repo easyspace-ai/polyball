@@ -1,0 +1,36 @@
+{
+  "title": "订单",
+  "columns": {
+    "symbol": "交易对",
+    "side": "方向",
+    "price": "价格",
+    "size": "数量"
+  },
+  "filters": {
+    "all": "全部",
+    "current": "当前"
+  },
+  "sides": {
+    "buy": "买入",
+    "sell": "卖出",
+    "bid": "买盘",
+    "ask": "卖盘"
+  },
+  "actions": {
+    "cancel": "取消",
+    "cancelAll": "全部取消",
+    "cancelBids": "取消买盘",
+    "cancelAsks": "取消卖盘"
+  },
+  "empty": {
+    "title": "暂无订单",
+    "description": "您当前没有任何订单"
+  },
+  "messages": {
+    "cancelSuccess": "取消成功",
+    "cancelFailed": "取消失败",
+    "confirmCancel": "确定要取消此订单吗？",
+    "confirmCancelAll": "确定要取消所有订单吗？"
+  }
+}
+

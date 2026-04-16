@@ -1,0 +1,68 @@
+{
+  "title": "交易",
+  "types": {
+    "allInOne": "一体化",
+    "simple": "简单",
+    "modern": "普通",
+    "scaleInRisk": "按风险分批",
+    "scaleInSize": "按数量分批",
+    "twap": "TWAP",
+    "chase": "追价"
+  },
+  "orderTypes": {
+    "limit": "限价",
+    "market": "市价",
+    "stopLoss": "止损",
+    "takeProfit": "止盈",
+    "trailingStopLoss": "追踪止损"
+  },
+  "sides": {
+    "buy": "买入",
+    "sell": "卖出",
+    "long": "做多",
+    "short": "做空",
+    "yes": "YES (上涨)",
+    "no": "NO (下跌)"
+  },
+  "labels": {
+    "direction": "方向",
+    "side": "方向",
+    "size": "数量",
+    "order": "订单类型",
+    "options": "选项",
+    "stopLoss": "止损",
+    "takeProfit": "止盈",
+    "entry": "入场价",
+    "exit": "出场价",
+    "price": "价格",
+    "quantity": "数量",
+    "totalQuantity": "总数量",
+    "avgPrice": "平均价格",
+    "quantity": "数量",
+    "estimatedLoss": "预估亏损",
+    "estimatedProfit": "预估盈利",
+    "reduceOnly": "仅平仓",
+    "trailingStop": "追踪止损",
+    "infiniteChase": "无限追价",
+    "stalkMode": "跟踪模式"
+  },
+  "placeholders": {
+    "price": "请输入价格",
+    "quantity": "请输入数量",
+    "stopLoss": "止损价",
+    "takeProfit": "止盈价"
+  },
+  "messages": {
+    "orderPlaced": "订单已提交",
+    "orderFailed": "订单提交失败",
+    "needPosition": "需要有持仓才能使用此订单类型",
+    "invalidInput": "输入无效",
+    "insufficientBalance": "余额不足",
+    "priceTooHigh": "价格过高",
+    "priceTooLow": "价格过低",
+    "quantityTooLarge": "数量过大",
+    "quantityTooSmall": "数量过小"
+  },
+  "pro": "专业版"
+}
+

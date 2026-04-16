@@ -40,6 +40,7 @@ func SetupRouter() *gin.Engine {
 		markets := api.Group("/markets")
 		{
 			markets.GET("/tomorrow", GetTomorrowMarkets)
+			markets.GET("/all", GetAllMarkets)
 			markets.GET("/:id/book", GetOrderBook)
 		}
 

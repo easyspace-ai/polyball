@@ -1,0 +1,24 @@
+{
+  "title": "订单簿",
+  "labels": {
+    "price": "价格",
+    "quantity": "数量",
+    "total": "总计",
+    "precision": "精度"
+  },
+  "sides": {
+    "bid": "买盘",
+    "ask": "卖盘",
+    "buy": "买入",
+    "sell": "卖出"
+  },
+  "display": {
+    "dollar": "美元",
+    "percentage": "百分比"
+  },
+  "empty": {
+    "title": "暂无数据",
+    "description": "订单簿数据加载中..."
+  }
+}
+

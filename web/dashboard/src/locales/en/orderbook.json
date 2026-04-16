@@ -1,0 +1,24 @@
+{
+  "title": "Order book",
+  "labels": {
+    "price": "Price",
+    "quantity": "Quantity",
+    "total": "Total",
+    "precision": "Precision"
+  },
+  "sides": {
+    "bid": "Bid",
+    "ask": "Ask",
+    "buy": "Buy",
+    "sell": "Sell"
+  },
+  "display": {
+    "dollar": "Dollar",
+    "percentage": "Percentage"
+  },
+  "empty": {
+    "title": "No Data",
+    "description": "Order book data loading..."
+  }
+}
+

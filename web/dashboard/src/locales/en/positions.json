@@ -1,0 +1,30 @@
+{
+  "title": "Positions",
+  "columns": {
+    "symbol": "Symbol",
+    "leverage": "Leverage",
+    "size": "Size",
+    "entryLiq": "Entry/Liq",
+    "unrealizedPnl": "uPNL",
+    "markPrice": "Mark price"
+  },
+  "actions": {
+    "close": "Close",
+    "closeAll": "Close All",
+    "closeLongs": "Close Longs",
+    "closeShorts": "Close Shorts",
+    "addMargin": "Add Margin",
+    "reduceMargin": "Reduce Margin"
+  },
+  "empty": {
+    "title": "No Positions",
+    "description": "You currently have no open positions"
+  },
+  "messages": {
+    "closeSuccess": "Position closed successfully",
+    "closeFailed": "Failed to close position",
+    "confirmClose": "Are you sure you want to close this position?",
+    "confirmCloseAll": "Are you sure you want to close all positions?"
+  }
+}
+

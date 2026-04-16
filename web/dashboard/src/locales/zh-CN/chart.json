@@ -1,0 +1,33 @@
+{
+  "title": "图表",
+  "tools": {
+    "zoom": "缩放",
+    "pan": "平移",
+    "crosshair": "十字光标",
+    "drawing": "绘图工具",
+    "indicators": "技术指标",
+    "timeframes": "时间周期"
+  },
+  "timeframes": {
+    "1m": "1分钟",
+    "5m": "5分钟",
+    "15m": "15分钟",
+    "30m": "30分钟",
+    "1h": "1小时",
+    "4h": "4小时",
+    "1d": "1天",
+    "1w": "1周"
+  },
+  "indicators": {
+    "sma": "简单移动平均",
+    "ema": "指数移动平均",
+    "rsi": "相对强弱指标",
+    "macd": "MACD",
+    "bollinger": "布林带"
+  },
+  "empty": {
+    "title": "暂无数据",
+    "description": "图表数据加载中..."
+  }
+}
+

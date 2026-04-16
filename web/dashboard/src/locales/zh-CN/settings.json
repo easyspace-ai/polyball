@@ -1,0 +1,39 @@
+{
+  "title": "设置",
+  "tabs": {
+    "accounts": "账户",
+    "general": "通用"
+  },
+  "accounts": {
+    "title": "账户管理",
+    "add": "添加账户",
+    "edit": "编辑账户",
+    "delete": "删除账户",
+    "name": "账户名称",
+    "privateKey": "私钥",
+    "funderAddress": "资金地址",
+    "apiKey": "API密钥",
+    "apiSecret": "API密钥",
+    "apiPassphrase": "API密码",
+    "placeholders": {
+      "name": "例如: 主账户",
+      "privateKey": "私钥 (0x... 或十六进制，不带0x)",
+      "funderAddress": "资金地址 (0x...)",
+      "apiKey": "API密钥 (可选，如不提供将自动生成)",
+      "apiSecret": "API密钥 (可选)",
+      "apiPassphrase": "API密码 (可选)"
+    },
+    "messages": {
+      "addSuccess": "账户添加成功",
+      "addFailed": "账户添加失败",
+      "deleteSuccess": "账户删除成功",
+      "deleteFailed": "账户删除失败",
+      "confirmDelete": "确定要删除此账户吗？"
+    }
+  },
+  "general": {
+    "title": "通用设置",
+    "toBeImplemented": "通用设置 - 待实现"
+  }
+}
+

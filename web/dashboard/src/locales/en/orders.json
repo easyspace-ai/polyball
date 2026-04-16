@@ -1,0 +1,36 @@
+{
+  "title": "Orders",
+  "columns": {
+    "symbol": "Symbol",
+    "side": "Side",
+    "price": "Price",
+    "size": "Size"
+  },
+  "filters": {
+    "all": "ALL",
+    "current": "Current"
+  },
+  "sides": {
+    "buy": "Buy",
+    "sell": "Sell",
+    "bid": "Bid",
+    "ask": "Ask"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "cancelAll": "CANCEL ALL",
+    "cancelBids": "CANCEL BIDS",
+    "cancelAsks": "CANCEL ASKS"
+  },
+  "empty": {
+    "title": "No Orders",
+    "description": "You currently have no orders"
+  },
+  "messages": {
+    "cancelSuccess": "Order cancelled successfully",
+    "cancelFailed": "Failed to cancel order",
+    "confirmCancel": "Are you sure you want to cancel this order?",
+    "confirmCancelAll": "Are you sure you want to cancel all orders?"
+  }
+}
+

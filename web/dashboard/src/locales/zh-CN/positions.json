@@ -1,0 +1,30 @@
+{
+  "title": "持仓",
+  "columns": {
+    "symbol": "交易对",
+    "leverage": "杠杆",
+    "size": "数量",
+    "entryLiq": "开仓/强平",
+    "unrealizedPnl": "未实现盈亏",
+    "markPrice": "标记价格"
+  },
+  "actions": {
+    "close": "平仓",
+    "closeAll": "全部平仓",
+    "closeLongs": "平多",
+    "closeShorts": "平空",
+    "addMargin": "追加保证金",
+    "reduceMargin": "减少保证金"
+  },
+  "empty": {
+    "title": "暂无持仓",
+    "description": "您当前没有任何持仓"
+  },
+  "messages": {
+    "closeSuccess": "平仓成功",
+    "closeFailed": "平仓失败",
+    "confirmClose": "确定要平仓吗？",
+    "confirmCloseAll": "确定要平掉所有持仓吗？"
+  }
+}
+
